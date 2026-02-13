@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Reply</title>
+</head>
+<body>
+    
+
+<div style="font-family: Arial, sans-serif; text-align:center; padding:40px; background:#fff0f6; color:#d63384; min-height:100vh;">
+   <img src="https://media1.tenor.com/m/z2TX5B4RD34AAAAC/your-so-cute-mini-seb.gif" alt="Valentine's Day GIF" style="width: 300px; height: auto; margin-bottom: 20px;">
+    <h1>Thank you ❤️</h1>
+    <p id="replyMessage" style="font-size:1.4em; margin-top:20px; font-weight:600;"></p>
+    <p style="margin-top:30px;"></p>
+</div>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const msg = params.get('msg');
+    const el = document.getElementById('replyMessage');
+    if (msg) {
+        try {
+            el.textContent = decodeURIComponent(msg);
+        } catch (e) {
+            el.textContent = msg;
+        }
+    } else {
+        el.textContent = 'I Love you so much!';
+    }
+</script>
+
+</body>
+</html>
