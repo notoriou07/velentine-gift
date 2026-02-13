@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6f2;
+            color: #d63384;
+            padding: 50px;
+        }
+        h1 {
+            font-size: 2em;
+        }
+        .buttons {
+            margin-top: 30px;
+        }
+        button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #yes {
+            background-color: #ff69b4;
+            color: white;
+        }
+        #yes:hover {
+            background-color: #ff1493;
+        }
+        #no {
+            background-color: #ccc;
+            color: #666;
+            position: relative;
+        }
+        #no:hover {
+            background-color: #aaa;
+        }
+        .message {
+            margin-top: 20px;
+            font-size: 1.2em;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <img src="https://media1.tenor.com/m/z2TX5B4RD34AAAAC/your-so-cute-mini-seb.gif" alt="Valentine's Day GIF" style="width: 300px; height: auto; margin-bottom: 20px;">
+    <h1>Will You Be My Valentine? 💖</h1>
+    <h1 class=""></h1>hello</h1>
+    <p>Choose wisely...</p>
+    <div class="buttons">
+        <button id="yes">Yes!</button>
+        <button id="no">No</button>
+    </div>
+    <div class="message" id="yesMessage">  ❤️</div>
+    <div class="message" id="noMessage">Nice try! 😉</div>
+
+    <script>
+        const noButton = document.getElementById('no');
+        const yesButton = document.getElementById('yes');
+        const yesMessage = document.getElementById('yesMessage');
+        const noMessage = document.getElementById('noMessage');
+
+        // Function to move the "No" button randomly
+        function moveNoButton() {
+            const maxX = window.innerWidth - noButton.offsetWidth - 20;
+            const maxY = window.innerHeight - noButton.offsetHeight - 20;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            noButton.style.position = 'absolute';
+            noButton.style.left = randomX + 'px';
+            noButton.style.top = randomY + 'px';
+        }
+
+        // Move on hover or click attempt
+        noButton.addEventListener('mouseenter', moveNoButton);
+        noButton.addEventListener('mousedown', moveNoButton);
+
+        // Handle Yes button click: open reply.html in a new tab with the reply message
+        yesButton.addEventListener('click', () => {
+            const reply = encodeURIComponent(' I love you so much ❤️');
+            window.open('reply.html?msg=' + reply, '_blank');
+             
+        });
+
+        // Optional: Show a message if she somehow "clicks" No (though it moves)
+        noButton.addEventListener('click', () => {
+            noMessage.style.display = 'block';
+            yesMessage.style.display = 'none';
+        });
+    </script>
+ 
+</body>
+</html>
